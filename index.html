@@ -1,0 +1,1810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get First User Co-founder</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #2563eb;
+            --border: #334155;
+        }
+        
+        .light {
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --accent: #2563eb;
+            --border: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px 16px;
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .theme-toggle:hover {
+            border-color: var(--accent);
+        }
+        
+        .container {
+            width: 100%;
+        }
+        
+        .form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2394a3b8%27 stroke-width=%272%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%27');
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--accent);
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.4);
+        }
+        
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+        
+        .results {
+            margin-top: 20px;
+        }
+        
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .results-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            padding: 18px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            user-select: none;
+        }
+        
+        .section-header:hover {
+            background: rgba(37, 99, 235, 0.05);
+        }
+        
+        .section-content {
+            padding: 20px;
+        }
+        
+        .ideal-text {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--text);
+        }
+        
+        .hangout-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .hangout-card:last-child {
+            margin-bottom: 0;
+        }
+        
+        .hangout-name {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .hangout-why {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+        .search-list {
+            list-style: none;
+        }
+        
+        .search-list li {
+            padding: 12px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14.5px;
+            position: relative;
+            padding-left: 44px;
+        }
+        
+        .search-list li:before {
+            content: attr(data-number);
+            position: absolute;
+            left: 16px;
+            top: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .dm-wrapper {
+            position: relative;
+        }
+        
+        .dm-textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+            font-family: inherit;
+            color: var(--text);
+        }
+        
+        .template-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        
+        .template-btn {
+            flex: 1;
+            padding: 9px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .template-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        .copy-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn:hover {
+            border-color: var(--accent);
+        }
+        
+        .actions-list {
+            list-style: none;
+        }
+        
+        .actions-list li {
+            padding: 15px 18px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14.5px;
+            line-height: 1.55;
+        }
+        
+        .actions-list li:last-child {
+            margin-bottom: 0;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 0 10px;
+        }
+        
+        .product-name {
+            color: var(--accent);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>Get First User<br>Co-founder</h1>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Offline strategic planner</p>
+            </div>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+        </div>
+
+        <!-- Input Form -->
+        <div class="form-card">
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="productName" placeholder="e.g. UserFlow AI" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Product URL or Description</label>
+                <textarea id="productDesc" placeholder="https://yourproduct.com or short description of what it does"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category">
+                    <option value="SaaS">SaaS</option>
+                    <option value="Service/Consulting">Service/Consulting</option>
+                    <option value="Physical Product">Physical Product</option>
+                    <option value="Marketplace/Platform">Marketplace/Platform</option>
+                    <option value="Freelancer Connector">Freelancer Connector</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Target User Type</label>
+                <select id="userType">
+                    <option value="Founders/Startups">Founders/Startups</option>
+                    <option value="Small Business/MSME">Small Business/MSME</option>
+                    <option value="Consumers">Consumers</option>
+                    <option value="Developers/Technical">Developers/Technical</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <button class="generate-btn" onclick="generatePlan()">Generate Cofounder Plan</button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results hidden">
+            <div class="results-header">
+                <h2>Plan for <span id="resultsProductName" class="product-name"></span></h2>
+                <button onclick="newPlan()" style="background: none; border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;">New Plan</button>
+            </div>
+            
+            <!-- 1. Ideal Customer -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>1. Ideal Customer Profile</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <p id="idealCustomer" class="ideal-text"></p>
+                </div>
+            </div>
+            
+            <!-- 2. Where They Hang Out -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>2. Where They Hang Out</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content" id="hangoutsContainer">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+            
+            <!-- 3. Search Terms -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>3. Search Terms to Find Them</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <ol class="search-list" id="searchTermsContainer">
+                        <!-- Populated by JS -->
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- 4. DM Template -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>4. Ready-to-Use DM Template</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="template-tabs">
+                        <button class="template-btn active" onclick="selectTemplate(0)">Warm</button>
+                        <button class="template-btn" onclick="selectTemplate(1)">Direct</button>
+                        <button class="template-btn" onclick="selectTemplate(2)">Value-First</button>
+                    </div>
+                    
+                    <div class="dm-wrapper">
+                        <textarea id="dmTemplate" class="dm-textarea"></textarea>
+                        <button class="copy-btn" onclick="copyDM()">
+                            <span>📋</span> 
+                            <span>Copy to Clipboard</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 5. Immediate Next Actions -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>5. Immediate Next Actions</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <ul class="actions-list" id="nextActionsContainer">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-note">
+                This is an offline strategic planner. It generates plans based on proven patterns.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hard-coded data and logic
+        const allHangouts = [
+            { name: "r/SaaS", why: "Founders launching tools daily and seeking traction advice", type: "reddit" },
+            { name: "r/startups", why: "New founders posting about 0 users and asking for feedback", type: "reddit" },
+            { name: "r/Entrepreneur", why: "Entrepreneurs discussing growth and customer acquisition", type: "reddit" },
+            { name: "X #buildinpublic", why: "Indie hackers openly sharing their launch journeys", type: "twitter" },
+            { name: "X #indiehackers", why: "Bootstrapped founders posting progress and asking questions", type: "twitter" },
+            { name: "Indie Hackers Forum", why: "Community of bootstrapped product builders sharing strategies", type: "forum" },
+            { name: "Product Hunt", why: "Launch discussions and early adopter conversations", type: "other" },
+            { name: "r/SmallBusiness", why: "Small business owners actively looking for solutions", type: "reddit" },
+            { name: "Facebook: SaaS Founders", why: "Private groups for SaaS builders exchanging advice", type: "facebook" },
+            { name: "LinkedIn: Startup Founders", why: "Professional network for B2B connections and outreach", type: "linkedin" }
+        ];
+
+        const dmTemplates = [
+            // Warm
+            "Hi [name],\n\nI noticed you're a [userType] working on challenges around [painPoint]. I built [productName] specifically to help people like you get traction faster.\n\nHere's the link: [url]\n\nWould you be open to a quick 5-minute chat? No pressure at all.\n\nBest,\n[Your Name]",
+            
+            // Direct
+            "Hi [name],\n\nQuick one — are you still struggling with [painPoint]?\n\nI created [productName] for [userType] and it's helped several founders get their first users quickly. Check it out here: [url]\n\nHappy to walk you through it if you're interested.",
+            
+            // Value-First
+            "Hey [name],\n\nSaw you talking about [painPoint] recently. Thought you might find [productName] useful — it helps [userType] solve exactly that problem.\n\nLink: [url]\n\nLet me know if you'd like me to show you how it works."
+        ];
+
+        function getPainPoint(category, userType) {
+            const pains = {
+                'SaaS': 'getting their first users and signups',
+                'Service/Consulting': 'finding qualified clients and leads',
+                'Physical Product': 'reaching their first 100 customers',
+                'Marketplace/Platform': 'attracting both sides of the marketplace',
+                'Freelancer Connector': 'finding reliable freelancers and gigs'
+            };
+            return pains[category] || 'getting their first customers';
+        }
+
+        function generateIdealCustomer(productName, productDesc, category, userType) {
+            const pain = getPainPoint(category, userType);
+            const descSnippet = productDesc ? productDesc.substring(0, 60).trim() : '';
+            
+            let sentence = '';
+            
+            if (category === 'SaaS' && userType === 'Founders/Startups') {
+                sentence = `Founders who launched ${productName} but currently have 0 users and are actively asking “how do I get my first users” on Reddit and X.`;
+            } else if (category === 'SaaS' && userType === 'Small Business/MSME') {
+                sentence = `Small business owners who need simple SaaS tools like ${productName} to grow but feel overwhelmed by options and lack of clear results.`;
+            } else if (category === 'Service/Consulting' && userType === 'Founders/Startups') {
+                sentence = `Founders who need expert ${category.toLowerCase()} help to get their first paying clients but don’t know where to start looking.`;
+            } else if (category === 'Physical Product') {
+                sentence = `${userType} who have launched a physical product like ${productName} but are struggling to reach their first real customers online.`;
+            } else if (category === 'Marketplace/Platform') {
+                sentence = `${userType} trying to grow both sides of a marketplace like ${productName} and desperately need early users to create momentum.`;
+            } else if (category === 'Freelancer Connector') {
+                sentence = `${userType} looking to connect with reliable freelancers or gigs using tools like ${productName} but struggling to find high-quality matches.`;
+            } else {
+                sentence = `${userType} who need ${category} solutions and are complaining about ${pain} for products like ${productName}.`;
+            }
+            
+            if (descSnippet.length > 15) {
+                sentence += ` They frequently mention issues related to: ${descSnippet}...`;
+            }
+            
+            return sentence;
+        }
+
+        function getRelevantHangouts(category, userType) {
+            let filtered = [...allHangouts];
+            
+            if (category === 'SaaS' || category === 'Marketplace/Platform') {
+                filtered = filtered.filter(h => 
+                    h.name.includes('SaaS') || 
+                    h.name.includes('startups') || 
+                    h.type === 'twitter' || 
+                    h.name.includes('Indie') ||
+                    h.name.includes('Product Hunt')
+                );
+            } else if (category === 'Service/Consulting' || category === 'Freelancer Connector') {
+                filtered = filtered.filter(h => 
+                    h.name.includes('Entrepreneur') || 
+                    h.name.includes('SmallBusiness') || 
+                    h.type === 'linkedin' ||
+                    h.type === 'facebook'
+                );
+            } else if (category === 'Physical Product') {
+                filtered = filtered.filter(h => 
+                    h.name.includes('SmallBusiness') || 
+                    h.name.includes('Entrepreneur') ||
+                    h.type === 'twitter'
+                );
+            }
+            
+            // Always return 5 unique hangouts
+            if (filtered.length < 5) {
+                filtered = [...filtered, ...allHangouts.filter(h => !filtered.includes(h))];
+            }
+            
+            return filtered.slice(0, 5);
+        }
+
+        function getSearchTerms(category, userType) {
+            let terms = [];
+            
+            if (category === 'SaaS') {
+                terms = ["\"0 users\"", "how do I get my first users", "launched but no signups", "struggling to get traction"];
+            } else if (category === 'Service/Consulting') {
+                terms = ["how to find clients", "need consultant", "looking for freelance help", "first paying client"];
+            } else if (category === 'Physical Product') {
+                terms = ["first 100 customers", "how to sell my product", "customer acquisition ideas", "product launch tips"];
+            } else if (category === 'Marketplace/Platform') {
+                terms = ["how to get sellers", "marketplace traction", "attract buyers and sellers", "chicken and egg problem"];
+            } else if (category === 'Freelancer Connector') {
+                terms = ["finding good freelancers", "hire reliable freelancers", "freelance platform", "first gigs"];
+            } else {
+                terms = ["how to get first customers", "struggling to grow", "customer acquisition", "0 sales"];
+            }
+            
+            return terms.slice(0, 3);
+        }
+
+        function getNextActions(hangouts, searchTerms, productName, category, userType) {
+            const pain = getPainPoint(category, userType);
+            
+            return [
+                `Go to ${hangouts[0].name} → search “${searchTerms[0]}” → DM the 3 most recent posters using the template above.`,
+                `Visit ${hangouts[1].name} and look for posts about ${pain}. Comment with value, then follow up with a DM.`,
+                `Post a short helpful thread in ${hangouts[2].name} about how ${productName} helps ${userType} and include your DM template link.`
+            ];
+        }
+
+        function getEmojiForType(type) {
+            if (type === 'reddit') return '🔴';
+            if (type === 'twitter') return '🐦';
+            if (type === 'forum') return '💬';
+            if (type === 'facebook') return '📘';
+            if (type === 'linkedin') return '🔗';
+            return '🌐';
+        }
+
+        // State variables
+        let currentPlan = null;
+        let currentTemplateIndex = 0;
+
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const arrow = header.querySelector('span:last-child');
+            
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                arrow.textContent = '▼';
+            } else {
+                content.style.display = 'none';
+                arrow.textContent = '▶';
+            }
+        }
+
+        function selectTemplate(index) {
+            if (!currentPlan) return;
+            
+            currentTemplateIndex = index;
+            
+            // Update active button
+            document.querySelectorAll('.template-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            
+            // Update textarea with replaced placeholders
+            updateDMTextarea();
+        }
+
+        function updateDMTextarea() {
+            if (!currentPlan) return;
+            
+            const textarea = document.getElementById('dmTemplate');
+            let template = dmTemplates[currentTemplateIndex];
+            
+            const url = currentPlan.productDesc && currentPlan.productDesc.includes('http') 
+                ? currentPlan.productDesc 
+                : (currentPlan.productDesc ? currentPlan.productDesc : 'your website');
+            
+            template = template
+                .replace(/\[name\]/g, 'there')
+                .replace(/\[productName\]/g, currentPlan.productName)
+                .replace(/\[userType\]/g, currentPlan.userType)
+                .replace(/\[painPoint\]/g, currentPlan.painPoint)
+                .replace(/\[url\]/g, url)
+                .replace(/\[Your Name\]/g, 'Your Name');
+            
+            textarea.value = template;
+        }
+
+        function copyDM() {
+            const textarea = document.getElementById('dmTemplate');
+            if (!textarea.value) return;
+            
+            navigator.clipboard.writeText(textarea.value).then(() => {
+                const originalText = event.currentTarget ? event.currentTarget.innerHTML : '';
+                const btn = event.target.closest('button');
+                
+                if (btn) {
+                    const originalHTML = btn.innerHTML;
+                    btn.innerHTML = '✅ Copied!';
+                    setTimeout(() => {
+                        btn.innerHTML = originalHTML;
+                    }, 1800);
+                } else {
+                    // Fallback if no btn reference
+                    const copyButtons = document.querySelectorAll('.copy-btn');
+                    if (copyButtons.length > 0) {
+                        const orig = copyButtons[0].innerHTML;
+                        copyButtons[0].innerHTML = '✅ Copied!';
+                        setTimeout(() => {
+                            copyButtons[0].innerHTML = orig;
+                        }, 1800);
+                    }
+                }
+            }).catch(() => {
+                // Fallback for older browsers
+                textarea.select();
+                document.execCommand('copy');
+                alert('DM template copied!');
+            });
+        }
+
+        function generatePlan() {
+            const productName = document.getElementById('productName').value.trim();
+            const productDesc = document.getElementById('productDesc').value.trim();
+            const category = document.getElementById('category').value;
+            const userType = document.getElementById('userType').value;
+            
+            if (!productName) {
+                alert('Please enter a product name.');
+                return;
+            }
+            
+            const painPoint = getPainPoint(category, userType);
+            const idealCustomer = generateIdealCustomer(productName, productDesc, category, userType);
+            const hangouts = getRelevantHangouts(category, userType);
+            const searchTerms = getSearchTerms(category, userType);
+            const nextActions = getNextActions(hangouts, searchTerms, productName, category, userType);
+            
+            // Store current plan
+            currentPlan = {
+                productName,
+                productDesc,
+                category,
+                userType,
+                painPoint,
+                idealCustomer,
+                hangouts,
+                searchTerms,
+                nextActions
+            };
+            
+            // Display results
+            displayResults();
+            
+            // Save to localStorage
+            localStorage.setItem('lastPlan', JSON.stringify(currentPlan));
+            localStorage.setItem('lastInputs', JSON.stringify({ productName, productDesc, category, userType }));
+            
+            // Show results
+            document.getElementById('results').classList.remove('hidden');
+            
+            // Scroll to results
+            setTimeout(() => {
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 50);
+        }
+
+        function displayResults() {
+            if (!currentPlan) return;
+            
+            // Product name in header
+            document.getElementById('resultsProductName').textContent = currentPlan.productName;
+            
+            // Ideal Customer
+            document.getElementById('idealCustomer').innerHTML = currentPlan.idealCustomer;
+            
+            // Hangouts
+            const hangoutsContainer = document.getElementById('hangoutsContainer');
+            hangoutsContainer.innerHTML = '';
+            
+            currentPlan.hangouts.forEach(hangout => {
+                const card = document.createElement('div');
+                card.className = 'hangout-card';
+                card.innerHTML = `
+                    <div class="hangout-name">
+                        <span>${getEmojiForType(hangout.type)}</span> 
+                        <span>${hangout.name}</span>
+                    </div>
+                    <div class="hangout-why">${hangout.why}</div>
+                `;
+                hangoutsContainer.appendChild(card);
+            });
+            
+            // Search Terms
+            const searchContainer = document.getElementById('searchTermsContainer');
+            searchContainer.innerHTML = '';
+            
+            currentPlan.searchTerms.forEach((term, index) => {
+                const li = document.createElement('li');
+                li.setAttribute('data-number', index + 1);
+                li.textContent = term;
+                searchContainer.appendChild(li);
+            });
+            
+            // DM Template - default to warm (index 0)
+            currentTemplateIndex = 0;
+            document.querySelectorAll('.template-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === 0);
+            });
+            updateDMTextarea();
+            
+            // Next Actions
+            const actionsContainer = document.getElementById('nextActionsContainer');
+            actionsContainer.innerHTML = '';
+            
+            currentPlan.nextActions.forEach(action => {
+                const li = document.createElement('li');
+                li.innerHTML = action;
+                actionsContainer.appendChild(li);
+            });
+            
+            // Make sure all sections are open initially
+            document.querySelectorAll('.section-content').forEach(content => {
+                content.style.display = 'block';
+            });
+            
+            document.querySelectorAll('.section-header span:last-child').forEach(arrow => {
+                arrow.textContent = '▼';
+            });
+        }
+
+        function newPlan() {
+            document.getElementById('results').classList.add('hidden');
+            document.getElementById('productName').value = '';
+            document.getElementById('productDesc').value = '';
+            currentPlan = null;
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const isLight = body.classList.contains('light');
+            
+            if (isLight) {
+                body.classList.remove('light');
+                document.getElementById('themeToggle').innerHTML = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.add('light');
+                document.getElementById('themeToggle').innerHTML = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function restoreFromLocalStorage() {
+            // Restore theme
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light');
+                document.getElementById('themeToggle').innerHTML = '☀️';
+            } else {
+                document.getElementById('themeToggle').innerHTML = '🌙';
+            }
+            
+            // Restore last plan
+            const savedPlan = localStorage.getItem('lastPlan');
+            const savedInputs = localStorage.getItem('lastInputs');
+            
+            if (savedInputs) {
+                const inputs = JSON.parse(savedInputs);
+                document.getElementById('productName').value = inputs.productName || '';
+                document.getElementById('productDesc').value = inputs.productDesc || '';
+                document.getElementById('category').value = inputs.category || 'SaaS';
+                document.getElementById('userType').value = inputs.userType || 'Founders/Startups';
+            }
+            
+            if (savedPlan) {
+                currentPlan = JSON.parse(savedPlan);
+                displayResults();
+                document.getElementById('results').classList.remove('hidden');
+            }
+        }
+
+        // Initialize everything
+        function init() {
+            // Set initial theme
+            document.getElementById('themeToggle').innerHTML = '🌙';
+            
+            // Restore saved data
+            restoreFromLocalStorage();
+            
+            // Allow pressing Enter to generate
+            const formInputs = document.querySelectorAll('#productName, #productDesc');
+            formInputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' && input.id === 'productName') {
+                        generatePlan();
+                    }
+                });
+            });
+            
+            // Bonus: Allow editing DM template and save it locally if desired
+            const dmTextarea = document.getElementById('dmTemplate');
+            dmTextarea.addEventListener('input', function() {
+                // User can edit freely
+            });
+            
+            // Keyboard accessibility hint
+            console.log('%c[Get First User Co-founder] Ready. All logic is hardcoded and offline.', 'color:#64748b');
+        }
+        
+        // Boot the app
+        window.onload = init;
+    </script>
+</body>
+</html>
+3 steps to deploy to GitHub Pages:
+
+Create a new public GitHub repository named get-first-user-cofounder (or any name you like).
+Upload the entire HTML code above as a file named index.html in the root of the repository.
+Go to the repository Settings → Pages, set Source to “Deploy from a branch”, choose your main branch and / (root) folder, then click Save. Your site will be live at https://yourusername.github.io/get-first-user-cofounder within a minute.
+This is a strategic planning tool only. It does not perform live searches or send DMs — it uses pre-defined, hard-coded logic based on proven founder outreach patterns to instantly generate actionable plans. Use it to replace repetitive manual planning sessions.
+
+i want to host this through netlify
+Here's how to host your "Get First User Co-founder" app on Netlify (free and very fast):
+
+Netlify Deployment Steps (3 minutes)
+Go to Netlify
+Open https://app.netlify.com and log in (or sign up with GitHub/Google — it takes 10 seconds).
+
+Deploy the site
+
+Click the "Add new site" button (top right).
+Choose "Deploy manually".
+Drag and drop your index.html file directly onto the upload box.
+Netlify will automatically detect it as a static site and deploy it instantly.
+Get your live URL
+
+Once deployed, you’ll see a random URL like:
+https://amazing-unicorn-123.netlify.app
+Click the URL to open your app.
+You can rename the site in Site settings → General if you want a nicer URL (e.g., getfirstuser.netlify.app).
+Optional (Recommended) – Connect to GitHub for updates
+If you want to update the app later:
+
+Push the index.html file to a GitHub repo.
+In Netlify, choose "Import an existing project" instead of manual deploy.
+Connect your GitHub repo → Netlify will auto-deploy every time you push changes.
+Bonus Netlify Tips
+The site is already mobile-first and fully offline — Netlify serves it perfectly.
+You get free HTTPS, global CDN, and analytics.
+To add a custom domain later, go to Domain settings.
+Would you like me to also give you a slightly optimized version of the HTML (with a couple of small improvements for Netlify) or are you ready to deploy the current version?
+
+yes but first show me the preview
+Here's the complete, ready-to-use version of the app so you can preview it right now:
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Get First User Co-founder</title>
+    <style>
+        :root {
+            --bg: #0f172a;
+            --card-bg: #1e293b;
+            --text: #f1f5f9;
+            --text-muted: #94a3b8;
+            --accent: #2563eb;
+            --border: #334155;
+        }
+        
+        .light {
+            --bg: #f8fafc;
+            --card-bg: #ffffff;
+            --text: #0f172a;
+            --text-muted: #475569;
+            --accent: #2563eb;
+            --border: #e2e8f0;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 20px 16px;
+            max-width: 480px;
+            margin: 0 auto;
+            min-height: 100vh;
+        }
+        
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+        
+        .header h1 {
+            font-size: 26px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+        
+        .theme-toggle {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .theme-toggle:hover {
+            border-color: var(--accent);
+        }
+        
+        .container {
+            width: 100%;
+        }
+        
+        .form-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 24px;
+            margin-bottom: 24px;
+            box-shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 18px;
+        }
+        
+        label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text);
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 14px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            color: var(--text);
+            font-size: 15px;
+            font-family: inherit;
+            transition: all 0.2s ease;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+        
+        textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+        
+        select {
+            cursor: pointer;
+            appearance: none;
+            background-image: url('data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 width=%2724%27 height=%2724%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%2394a3b8%27 stroke-width=%272%27%3E%3Cpath d=%27M6 9l6 6 6-6%27/%3E%3C/svg%27');
+            background-repeat: no-repeat;
+            background-position: right 14px center;
+            background-size: 16px;
+        }
+        
+        .generate-btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--accent);
+            color: white;
+            font-size: 17px;
+            font-weight: 700;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 14px 0 rgba(37, 99, 235, 0.3);
+        }
+        
+        .generate-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px 0 rgba(37, 99, 235, 0.4);
+        }
+        
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+        
+        .results {
+            margin-top: 20px;
+        }
+        
+        .results-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+        
+        .results-header h2 {
+            font-size: 20px;
+            font-weight: 700;
+        }
+        
+        .section {
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 16px;
+            overflow: hidden;
+        }
+        
+        .section-header {
+            padding: 18px 20px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: var(--card-bg);
+            border-bottom: 1px solid var(--border);
+            user-select: none;
+        }
+        
+        .section-header:hover {
+            background: rgba(37, 99, 235, 0.05);
+        }
+        
+        .section-content {
+            padding: 20px;
+        }
+        
+        .ideal-text {
+            font-size: 15px;
+            line-height: 1.65;
+            color: var(--text);
+        }
+        
+        .hangout-card {
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 16px;
+            margin-bottom: 12px;
+        }
+        
+        .hangout-card:last-child {
+            margin-bottom: 0;
+        }
+        
+        .hangout-name {
+            font-weight: 700;
+            font-size: 15px;
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .hangout-why {
+            font-size: 14px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+        
+        .search-list {
+            list-style: none;
+        }
+        
+        .search-list li {
+            padding: 12px 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 8px;
+            font-size: 14.5px;
+            position: relative;
+            padding-left: 44px;
+        }
+        
+        .search-list li:before {
+            content: attr(data-number);
+            position: absolute;
+            left: 16px;
+            top: 12px;
+            font-weight: 700;
+            color: var(--accent);
+        }
+        
+        .dm-wrapper {
+            position: relative;
+        }
+        
+        .dm-textarea {
+            width: 100%;
+            min-height: 160px;
+            padding: 16px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            font-size: 14px;
+            line-height: 1.6;
+            resize: vertical;
+            font-family: inherit;
+            color: var(--text);
+        }
+        
+        .template-tabs {
+            display: flex;
+            gap: 6px;
+            margin-bottom: 14px;
+        }
+        
+        .template-btn {
+            flex: 1;
+            padding: 9px 14px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-size: 13px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .template-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+        
+        .copy-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            width: 100%;
+            padding: 14px;
+            background: var(--card-bg);
+            border: 1px solid var(--border);
+            color: var(--text);
+            font-weight: 600;
+            font-size: 14px;
+            border-radius: 10px;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.2s;
+        }
+        
+        .copy-btn:hover {
+            border-color: var(--accent);
+        }
+        
+        .actions-list {
+            list-style: none;
+        }
+        
+        .actions-list li {
+            padding: 15px 18px;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 14.5px;
+            line-height: 1.55;
+        }
+        
+        .actions-list li:last-child {
+            margin-bottom: 0;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .footer-note {
+            margin-top: 30px;
+            font-size: 12px;
+            color: var(--text-muted);
+            text-align: center;
+            padding: 0 10px;
+        }
+        
+        .product-name {
+            color: var(--accent);
+            font-weight: 700;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <div>
+                <h1>Get First User<br>Co-founder</h1>
+                <p style="color: var(--text-muted); font-size: 14px; margin-top: 4px;">Offline strategic planner</p>
+            </div>
+            <button class="theme-toggle" id="themeToggle" onclick="toggleTheme()">🌙</button>
+        </div>
+
+        <!-- Input Form -->
+        <div class="form-card">
+            <div class="form-group">
+                <label>Product Name</label>
+                <input type="text" id="productName" placeholder="e.g. UserFlow AI" required>
+            </div>
+            
+            <div class="form-group">
+                <label>Product URL or Description</label>
+                <textarea id="productDesc" placeholder="https://yourproduct.com or short description of what it does"></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label>Category</label>
+                <select id="category">
+                    <option value="SaaS">SaaS</option>
+                    <option value="Service/Consulting">Service/Consulting</option>
+                    <option value="Physical Product">Physical Product</option>
+                    <option value="Marketplace/Platform">Marketplace/Platform</option>
+                    <option value="Freelancer Connector">Freelancer Connector</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label>Target User Type</label>
+                <select id="userType">
+                    <option value="Founders/Startups">Founders/Startups</option>
+                    <option value="Small Business/MSME">Small Business/MSME</option>
+                    <option value="Consumers">Consumers</option>
+                    <option value="Developers/Technical">Developers/Technical</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <button class="generate-btn" onclick="generatePlan()">Generate Cofounder Plan</button>
+        </div>
+
+        <!-- Results Section -->
+        <div id="results" class="results hidden">
+            <div class="results-header">
+                <h2>Plan for <span id="resultsProductName" class="product-name"></span></h2>
+                <button onclick="newPlan()" style="background: none; border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 8px; font-size: 13px; cursor: pointer;">New Plan</button>
+            </div>
+            
+            <!-- 1. Ideal Customer -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>1. Ideal Customer Profile</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <p id="idealCustomer" class="ideal-text"></p>
+                </div>
+            </div>
+            
+            <!-- 2. Where They Hang Out -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>2. Where They Hang Out</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content" id="hangoutsContainer">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+            
+            <!-- 3. Search Terms -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>3. Search Terms to Find Them</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <ol class="search-list" id="searchTermsContainer">
+                        <!-- Populated by JS -->
+                    </ol>
+                </div>
+            </div>
+            
+            <!-- 4. DM Template -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>4. Ready-to-Use DM Template</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <div class="template-tabs">
+                        <button class="template-btn active" onclick="selectTemplate(0)">Warm</button>
+                        <button class="template-btn" onclick="selectTemplate(1)">Direct</button>
+                        <button class="template-btn" onclick="selectTemplate(2)">Value-First</button>
+                    </div>
+                    
+                    <div class="dm-wrapper">
+                        <textarea id="dmTemplate" class="dm-textarea"></textarea>
+                        <button class="copy-btn" onclick="copyDM()">
+                            <span>📋</span> 
+                            <span>Copy to Clipboard</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 5. Immediate Next Actions -->
+            <div class="section">
+                <div class="section-header" onclick="toggleSection(this)">
+                    <span>5. Immediate Next Actions</span>
+                    <span>▼</span>
+                </div>
+                <div class="section-content">
+                    <ul class="actions-list" id="nextActionsContainer">
+                        <!-- Populated by JS -->
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-note">
+                This is an offline strategic planner. It generates plans based on proven patterns.
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Hard-coded data and logic
+        const allHangouts = [
+            { name: "r/SaaS", why: "Founders launching tools daily and seeking traction advice", type: "reddit" },
+            { name: "r/startups", why: "New founders posting about 0 users and asking for feedback", type: "reddit" },
+            { name: "r/Entrepreneur", why: "Entrepreneurs discussing growth and customer acquisition", type: "reddit" },
+            { name: "X #buildinpublic", why: "Indie hackers openly sharing their launch journeys", type: "twitter" },
+            { name: "X #indiehackers", why: "Bootstrapped founders posting progress and asking questions", type: "twitter" },
+            { name: "Indie Hackers Forum", why: "Community of bootstrapped product builders sharing strategies", type: "forum" },
+            { name: "Product Hunt", why: "Launch discussions and early adopter conversations", type: "other" },
+            { name: "r/SmallBusiness", why: "Small business owners actively looking for solutions", type: "reddit" },
+            { name: "Facebook: SaaS Founders", why: "Private groups for SaaS builders exchanging advice", type: "facebook" },
+            { name: "LinkedIn: Startup Founders", why: "Professional network for B2B connections and outreach", type: "linkedin" }
+        ];
+
+        const dmTemplates = [
+            // Warm
+            "Hi [name],\n\nI noticed you're a [userType] working on challenges around [painPoint]. I built [productName] specifically to help people like you get traction faster.\n\nHere's the link: [url]\n\nWould you be open to a quick 5-minute chat? No pressure at all.\n\nBest,\n[Your Name]",
+            
+            // Direct
+            "Hi [name],\n\nQuick one — are you still struggling with [painPoint]?\n\nI created [productName] for [userType] and it's helped several founders get their first users quickly. Check it out here: [url]\n\nHappy to walk you through it if you're interested.",
+            
+            // Value-First
+            "Hey [name],\n\nSaw you talking about [painPoint] recently. Thought you might find [productName] useful — it helps [userType] solve exactly that problem.\n\nLink: [url]\n\nLet me know if you'd like me to show you how it works."
+        ];
+
+        function getPainPoint(category, userType) {
+            const pains = {
+                'SaaS': 'getting their first users and signups',
+                'Service/Consulting': 'finding qualified clients and leads',
+                'Physical Product': 'reaching their first 100 customers',
+                'Marketplace/Platform': 'attracting both sides of the marketplace',
+                'Freelancer Connector': 'finding reliable freelancers and gigs'
+            };
+            return pains[category] || 'getting their first customers';
+        }
+
+        function generateIdealCustomer(productName, productDesc, category, userType) {
+            const pain = getPainPoint(category, userType);
+            const descSnippet = productDesc ? productDesc.substring(0, 60).trim() : '';
+            
+            let sentence = '';
+            
+            if (category === 'SaaS' && userType === 'Founders/Startups') {
+                sentence = `Founders who launched ${productName} but currently have 0 users and are actively asking “how do I get my first users” on Reddit and X.`;
+            } else if (category === 'SaaS' && userType === 'Small Business/MSME') {
+                sentence = `Small business owners who need simple SaaS tools like ${productName} to grow but feel overwhelmed by options and lack of clear results.`;
+            } else if (category === 'Service/Consulting' && userType === 'Founders/Startups') {
+                sentence = `Founders who need expert ${category.toLowerCase()} help to get their first paying clients but don’t know where to start looking.`;
+            } else if (category === 'Physical Product') {
+                sentence = `${userType} who have launched a physical product like ${productName} but are struggling to reach their first real customers online.`;
+            } else if (category === 'Marketplace/Platform') {
+                sentence = `${userType} trying to grow both sides of a marketplace like ${productName} and desperately need early users to create momentum.`;
+            } else if (category === 'Freelancer Connector') {
+                sentence = `${userType} looking to connect with reliable freelancers or gigs using tools like ${productName} but struggling to find high-quality matches.`;
+            } else {
+                sentence = `${userType} who need ${category} solutions and are complaining about ${pain} for products like ${productName}.`;
+            }
+            
+            if (descSnippet.length > 15) {
+                sentence += ` They frequently mention issues related to: ${descSnippet}...`;
+            }
+            
+            return sentence;
+        }
+
+        function getRelevantHangouts(category, userType) {
+            let filtered = [...allHangouts];
+            
+            if (category === 'SaaS' || category === 'Marketplace/Platform') {
+                filtered = filtered.filter(h => 
+                    h.name.includes('SaaS') || 
+                    h.name.includes('startups') || 
+                    h.type === 'twitter' || 
+                    h.name.includes('Indie') ||
+                    h.name.includes('Product Hunt')
+                );
+            } else if (category === 'Service/Consulting' || category === 'Freelancer Connector') {
+                filtered = filtered.filter(h => 
+                    h.name.includes('Entrepreneur') || 
+                    h.name.includes('SmallBusiness') || 
+                    h.type === 'linkedin' ||
+                    h.type === 'facebook'
+                );
+            } else if (category === 'Physical Product') {
+                filtered = filtered.filter(h => 
+                    h.name.includes('SmallBusiness') || 
+                    h.name.includes('Entrepreneur') ||
+                    h.type === 'twitter'
+                );
+            }
+            
+            if (filtered.length < 5) {
+                filtered = [...filtered, ...allHangouts.filter(h => !filtered.includes(h))];
+            }
+            
+            return filtered.slice(0, 5);
+        }
+
+        function getSearchTerms(category, userType) {
+            let terms = [];
+            
+            if (category === 'SaaS') {
+                terms = ["\"0 users\"", "how do I get my first users", "launched but no signups", "struggling to get traction"];
+            } else if (category === 'Service/Consulting') {
+                terms = ["how to find clients", "need consultant", "looking for freelance help", "first paying client"];
+            } else if (category === 'Physical Product') {
+                terms = ["first 100 customers", "how to sell my product", "customer acquisition ideas", "product launch tips"];
+            } else if (category === 'Marketplace/Platform') {
+                terms = ["how to get sellers", "marketplace traction", "attract buyers and sellers", "chicken and egg problem"];
+            } else if (category === 'Freelancer Connector') {
+                terms = ["finding good freelancers", "hire reliable freelancers", "freelance platform", "first gigs"];
+            } else {
+                terms = ["how to get first customers", "struggling to grow", "customer acquisition", "0 sales"];
+            }
+            
+            return terms.slice(0, 3);
+        }
+
+        function getNextActions(hangouts, searchTerms, productName, category, userType) {
+            const pain = getPainPoint(category, userType);
+            
+            return [
+                `Go to ${hangouts[0].name} → search “${searchTerms[0]}” → DM the 3 most recent posters using the template above.`,
+                `Visit ${hangouts[1].name} and look for posts about ${pain}. Comment with value, then follow up with a DM.`,
+                `Post a short helpful thread in ${hangouts[2].name} about how ${productName} helps ${userType} and include your DM template link.`
+            ];
+        }
+
+        function getEmojiForType(type) {
+            if (type === 'reddit') return '🔴';
+            if (type === 'twitter') return '🐦';
+            if (type === 'forum') return '💬';
+            if (type === 'facebook') return '📘';
+            if (type === 'linkedin') return '🔗';
+            return '🌐';
+        }
+
+        let currentPlan = null;
+        let currentTemplateIndex = 0;
+
+        function toggleSection(header) {
+            const content = header.nextElementSibling;
+            const arrow = header.querySelector('span:last-child');
+            
+            if (content.style.display === 'none') {
+                content.style.display = 'block';
+                arrow.textContent = '▼';
+            } else {
+                content.style.display = 'none';
+                arrow.textContent = '▶';
+            }
+        }
+
+        function selectTemplate(index) {
+            if (!currentPlan) return;
+            
+            currentTemplateIndex = index;
+            
+            document.querySelectorAll('.template-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === index);
+            });
+            
+            updateDMTextarea();
+        }
+
+        function updateDMTextarea() {
+            if (!currentPlan) return;
+            
+            const textarea = document.getElementById('dmTemplate');
+            let template = dmTemplates[currentTemplateIndex];
+            
+            const url = currentPlan.productDesc && currentPlan.productDesc.includes('http') 
+                ? currentPlan.productDesc 
+                : (currentPlan.productDesc ? currentPlan.productDesc : 'your website');
+            
+            template = template
+                .replace(/\[name\]/g, 'there')
+                .replace(/\[productName\]/g, currentPlan.productName)
+                .replace(/\[userType\]/g, currentPlan.userType)
+                .replace(/\[painPoint\]/g, currentPlan.painPoint)
+                .replace(/\[url\]/g, url)
+                .replace(/\[Your Name\]/g, 'Your Name');
+            
+            textarea.value = template;
+        }
+
+        function copyDM() {
+            const textarea = document.getElementById('dmTemplate');
+            if (!textarea.value) return;
+            
+            navigator.clipboard.writeText(textarea.value).then(() => {
+                const copyButtons = document.querySelectorAll('.copy-btn');
+                if (copyButtons.length > 0) {
+                    const originalHTML = copyButtons[0].innerHTML;
+                    copyButtons[0].innerHTML = '✅ Copied!';
+                    setTimeout(() => {
+                        copyButtons[0].innerHTML = originalHTML;
+                    }, 1800);
+                }
+            }).catch(() => {
+                textarea.select();
+                document.execCommand('copy');
+                alert('DM template copied!');
+            });
+        }
+
+        function generatePlan() {
+            const productName = document.getElementById('productName').value.trim();
+            const productDesc = document.getElementById('productDesc').value.trim();
+            const category = document.getElementById('category').value;
+            const userType = document.getElementById('userType').value;
+            
+            if (!productName) {
+                alert('Please enter a product name.');
+                return;
+            }
+            
+            const painPoint = getPainPoint(category, userType);
+            const idealCustomer = generateIdealCustomer(productName, productDesc, category, userType);
+            const hangouts = getRelevantHangouts(category, userType);
+            const searchTerms = getSearchTerms(category, userType);
+            const nextActions = getNextActions(hangouts, searchTerms, productName, category, userType);
+            
+            currentPlan = {
+                productName,
+                productDesc,
+                category,
+                userType,
+                painPoint,
+                idealCustomer,
+                hangouts,
+                searchTerms,
+                nextActions
+            };
+            
+            displayResults();
+            
+            localStorage.setItem('lastPlan', JSON.stringify(currentPlan));
+            localStorage.setItem('lastInputs', JSON.stringify({ productName, productDesc, category, userType }));
+            
+            document.getElementById('results').classList.remove('hidden');
+            
+            setTimeout(() => {
+                document.getElementById('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 50);
+        }
+
+        function displayResults() {
+            if (!currentPlan) return;
+            
+            document.getElementById('resultsProductName').textContent = currentPlan.productName;
+            document.getElementById('idealCustomer').innerHTML = currentPlan.idealCustomer;
+            
+            const hangoutsContainer = document.getElementById('hangoutsContainer');
+            hangoutsContainer.innerHTML = '';
+            
+            currentPlan.hangouts.forEach(hangout => {
+                const card = document.createElement('div');
+                card.className = 'hangout-card';
+                card.innerHTML = `
+                    <div class="hangout-name">
+                        <span>${getEmojiForType(hangout.type)}</span> 
+                        <span>${hangout.name}</span>
+                    </div>
+                    <div class="hangout-why">${hangout.why}</div>
+                `;
+                hangoutsContainer.appendChild(card);
+            });
+            
+            const searchContainer = document.getElementById('searchTermsContainer');
+            searchContainer.innerHTML = '';
+            
+            currentPlan.searchTerms.forEach((term, index) => {
+                const li = document.createElement('li');
+                li.setAttribute('data-number', index + 1);
+                li.textContent = term;
+                searchContainer.appendChild(li);
+            });
+            
+            currentTemplateIndex = 0;
+            document.querySelectorAll('.template-btn').forEach((btn, i) => {
+                btn.classList.toggle('active', i === 0);
+            });
+            updateDMTextarea();
+            
+            const actionsContainer = document.getElementById('nextActionsContainer');
+            actionsContainer.innerHTML = '';
+            
+            currentPlan.nextActions.forEach(action => {
+                const li = document.createElement('li');
+                li.innerHTML = action;
+                actionsContainer.appendChild(li);
+            });
+            
+            document.querySelectorAll('.section-content').forEach(content => {
+                content.style.display = 'block';
+            });
+            
+            document.querySelectorAll('.section-header span:last-child').forEach(arrow => {
+                arrow.textContent = '▼';
+            });
+        }
+
+        function newPlan() {
+            document.getElementById('results').classList.add('hidden');
+            document.getElementById('productName').value = '';
+            document.getElementById('productDesc').value = '';
+            currentPlan = null;
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const isLight = body.classList.contains('light');
+            
+            if (isLight) {
+                body.classList.remove('light');
+                document.getElementById('themeToggle').innerHTML = '🌙';
+                localStorage.setItem('theme', 'dark');
+            } else {
+                body.classList.add('light');
+                document.getElementById('themeToggle').innerHTML = '☀️';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        function restoreFromLocalStorage() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'light') {
+                document.body.classList.add('light');
+                document.getElementById('themeToggle').innerHTML = '☀️';
+            } else {
+                document.getElementById('themeToggle').innerHTML = '🌙';
+            }
+            
+            const savedPlan = localStorage.getItem('lastPlan');
+            const savedInputs = localStorage.getItem('lastInputs');
+            
+            if (savedInputs) {
+                const inputs = JSON.parse(savedInputs);
+                document.getElementById('productName').value = inputs.productName || '';
+                document.getElementById('productDesc').value = inputs.productDesc || '';
+                document.getElementById('category').value = inputs.category || 'SaaS';
+                document.getElementById('userType').value = inputs.userType || 'Founders/Startups';
+            }
+            
+            if (savedPlan) {
+                currentPlan = JSON.parse(savedPlan);
+                displayResults();
+                document.getElementById('results').classList.remove('hidden');
+            }
+        }
+
+        function init() {
+            document.getElementById('themeToggle').innerHTML = '🌙';
+            restoreFromLocalStorage();
+            
+            const formInputs = document.querySelectorAll('#productName, #productDesc');
+            formInputs.forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter' && input.id === 'productName') {
+                        generatePlan();
+                    }
+                });
+            });
+        }
+        
+        window.onload = init;
+    </script>
+</body>
+</html>
